@@ -1,0 +1,11 @@
+# Add to each knowledge repo's .gitlab-ci.yml and set KB_CATEGORY per repo.
+# Copy scripts/kb_common.py and scripts/kb_lint.py into the repo under ci/.
+kb-lint:
+  image: python:3.12-slim
+  variables:
+    KB_CATEGORY: standards   # standards | requirements | bugs
+  script:
+    - python3 ci/kb_lint.py . --category "$KB_CATEGORY"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

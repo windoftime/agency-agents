@@ -1,0 +1,32 @@
+services:
+  kb-server:
+    build: .
+    image: team-kb-mcp:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - kb-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  kb-sync:
+    image: team-kb-mcp:latest
+    depends_on:
+      - kb-server
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - kb-data:/data
+      - ./repos.conf:/config/repos.conf:ro
+      # Read-only deploy key for the GitLab repos (ssh URLs in repos.conf).
+      - ./deploy_key:/root/.ssh/id_ed25519:ro
+      - ./known_hosts:/root/.ssh/known_hosts:ro
+    command: ["/app/scripts/kb_sync.sh"]
+
+volumes:
+  kb-data:
