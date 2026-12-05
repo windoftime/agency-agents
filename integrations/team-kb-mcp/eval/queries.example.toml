@@ -1,0 +1,52 @@
+# 验收问题集：每条写一个开发中真实会问的问题，以及应该命中的文档编号。
+# 改动索引配置、模型或批量调整文档后跑一遍：
+#   KB_TOKEN=... python3 scripts/kb_eval.py eval/queries.toml --url http://kb-server:8000/mcp
+
+[[case]]
+query = "LACP 能不能配置快速超时"
+expect = "STD-0012"
+
+[[case]]
+query = "聚合组成员端口速率不一致怎么处理"
+expect = "STD-0012"
+
+[[case]]
+query = "修改负载分担哈希算法要注意什么"
+expect = "STD-0012"
+
+[[case]]
+query = "边缘端口收到 BPDU 报文后应该怎么处理"
+expect = "STD-0020"
+
+[[case]]
+query = "err-disable 自动恢复间隔"
+expect = "STD-0020"
+
+[[case]]
+query = "报文处理路径里可以调用 malloc 吗"
+expect = "STD-0031"
+
+[[case]]
+query = "转发面多核统计计数怎么加锁"
+expect = "STD-0031"
+
+[[case]]
+query = "MLAG peer-link 断了但心跳正常，备设备怎么处理"
+expect = "REQ-0108"
+
+[[case]]
+query = "IGMP 快速离开的使用限制"
+expect = "REQ-0115"
+
+[[case]]
+query = "CPU 高的时候聚合口反复震荡"
+expect = "BUG-3301"
+category = "bugs"
+
+[[case]]
+query = "接入交换机终端频繁上下线导致汇聚设备广播风暴"
+expect = "BUG-3417"
+
+[[case]]
+query = "核心和汇聚都开 ECMP 后部分链路没有流量"
+expect = "BUG-3520"

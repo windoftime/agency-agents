@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "team-kb": {
+      "url": "http://kb-server.intra.example:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:TEAM_KB_TOKEN}"
+      }
+    }
+  }
+}

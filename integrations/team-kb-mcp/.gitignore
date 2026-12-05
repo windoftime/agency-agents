@@ -1,0 +1,6 @@
+.env
+repos.conf
+deploy_key
+known_hosts
+models/*
+!models/.gitkeep

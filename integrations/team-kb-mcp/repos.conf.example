@@ -1,0 +1,6 @@
+# One repo per line: NAME  CATEGORY  GIT_URL  [BRANCH]
+# CATEGORY is standards | requirements | bugs and must match the documents' category field.
+# Use a read-only GitLab deploy key (Settings > Repository > Deploy keys) for ssh URLs.
+std-switch     standards      git@gitlab.intra.example:kb/switch-standards.git     main
+req-switch     requirements   git@gitlab.intra.example:kb/switch-requirements.git  main
+bug-switch     bugs           git@gitlab.intra.example:kb/switch-bugs.git          main

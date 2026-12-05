@@ -1,0 +1,23 @@
+---
+description: 团队知识库（标准、需求、历史 BUG）的查询时机与使用规则
+globs: ""
+alwaysApply: true
+---
+# 团队知识库
+
+通过 `team-kb` MCP 服务查询团队的标准、需求和历史 BUG。
+
+## 什么时候查
+
+- 实现或修改协议行为（LACP、STP、MLAG、IGMP、ECMP 等）之前，查 `category: "standards"` 和 `category: "requirements"`。
+- 修改转发面或性能敏感代码之前，查相关编码规范。
+- 排查问题时，用现象描述查 `category: "bugs"`，看有没有同类历史问题。
+- 用户提到 STD-、REQ-、BUG- 编号时，用 `get_doc` 读全文。
+
+## 怎么用结果
+
+- 每条结果都带有 "编号 | 状态 | 适用版本 | 模块"。先确认适用版本与当前代码分支一致。
+- 优先级：生效的标准（active）> 已评审的需求（approved、implemented）> 历史 BUG。历史 BUG 只能作为参考，不能覆盖标准。
+- 状态为 draft 的文档要向用户说明它还是草稿。
+- 引用知识库内容时写明编号，例如"按 STD-0012"。
+- 查不到相关内容时直接说明，不要编造团队规范。
